@@ -49,6 +49,12 @@ struct SettingsView: View {
                         Label("dns.title", systemImage: "shield.lefthalf.filled")
                     }
 
+                    NavigationLink {
+                        CustomDomainView()
+                    } label: {
+                        Label("settings.custom_domain.title", systemImage: "network")
+                    }
+
                     Toggle(isOn: $historyFeaturesEnabled) {
                         HStack(spacing: 12) {
                             Image(systemName: "chart.line.uptrend.xyaxis")

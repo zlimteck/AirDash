@@ -6,6 +6,15 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
         performActionFor shortcutItem: UIApplicationShortcutItem,
         completionHandler: @escaping (Bool) -> Void
     ) {
+        #if VPN_ENABLED
+        if shortcutItem.type == ShortcutType.vpnConnect || shortcutItem.type == ShortcutType.vpnDisconnect {
+            Task { @MainActor in
+                await AppDelegate.handleVPNQuickAction(shortcutItem.type)
+            }
+            completionHandler(true)
+            return
+        }
+        #endif
         let tab: Int
         switch shortcutItem.type {
         case ShortcutType.dashboard: tab = 1

@@ -2714,6 +2714,91 @@
         }
       }
     },
+    "settings.custom_domain.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Domain"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domaine personnalisé"
+          }
+        }
+      }
+    },
+    "settings.custom_domain.header": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirVPN domain"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domaine AirVPN"
+          }
+        }
+      }
+    },
+    "settings.custom_domain.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave empty to use the default airvpn.org domain. If your network blocks it, you can enter an alternative AirVPN domain here (API and profile generator calls will use it instead). An incorrect domain will break all account and VPN features."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissez vide pour utiliser le domaine par défaut airvpn.org. Si votre réseau le bloque, vous pouvez saisir ici un domaine AirVPN alternatif (les appels API et le générateur de profils l'utiliseront à la place). Un domaine incorrect cassera toutes les fonctionnalités de compte et de VPN."
+          }
+        }
+      }
+    },
+    "settings.custom_domain.reset": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset to Default"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser par défaut"
+          }
+        }
+      }
+    },
+    "settings.custom_domain.reset_confirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset to the default airvpn.org domain?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser au domaine par défaut airvpn.org ?"
+          }
+        }
+      }
+    },
     "done": {
       "extractionState": "manual",
       "localizations": {
@@ -5054,6 +5139,40 @@
         }
       }
     },
+    "quickaction.connect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect VPN"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter le VPN"
+          }
+        }
+      }
+    },
+    "quickaction.disconnect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect VPN"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déconnecter le VPN"
+          }
+        }
+      }
+    },
     "tab.network": {
       "extractionState": "manual",
       "localizations": {
@@ -5289,6 +5408,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Correction du widget qui restait vide après une re-signature : le groupe d'app partagé est maintenant résolu uniquement avec des API publiques"
+          }
+        }
+      }
+    },
+    "changelog.1_0_17.custom_domain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added a Custom Domain setting (Settings > VPN) to override the default airvpn.org host used for API calls, useful if it's blocked on your network"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajout d'un réglage de domaine personnalisé (Réglages > VPN) pour remplacer le domaine airvpn.org par défaut utilisé pour les appels API, utile s'il est bloqué sur votre réseau"
+          }
+        }
+      }
+    },
+    "changelog.1_0_17.quick_action": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added a Connect/Disconnect VPN quick action to the Home Screen long-press menu on the app icon"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajout d'une action rapide Connecter/Déconnecter le VPN dans le menu d'appui long sur l'icône de l'app"
           }
         }
       }

@@ -6,6 +6,10 @@ private struct ChangelogEntry {
 }
 
 private let changelog: [ChangelogEntry] = [
+    ChangelogEntry(version: "1.0.17", changes: [
+        "changelog.1_0_17.custom_domain",
+        "changelog.1_0_17.quick_action"
+    ]),
     ChangelogEntry(version: "1.0.16", changes: [
         "changelog.1_0_16.connect_shortcuts",
         "changelog.1_0_16.disconnect_shortcut"

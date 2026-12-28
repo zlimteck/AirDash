@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated: September 4, 2026**
+**Last updated: December 28, 2026**
 
 AirDash is an independent, unofficial companion app for [AirVPN](https://airvpn.org). It has no affiliation with AirVPN, and no account system or backend of its own beyond what is described below. This policy explains, in detail, what data AirDash accesses, stores, and transmits, and where.
 
@@ -9,7 +9,7 @@ AirDash is an independent, unofficial companion app for [AirVPN](https://airvpn.
 AirDash requires your personal AirVPN API key (from your AirVPN account, *Client Area → API*) to function. This key is:
 
 - Stored only in the iOS Keychain, on your device
-- Never transmitted anywhere except directly to AirVPN's own API (`airvpn.org`), to fetch your account and server data
+- Never transmitted anywhere except directly to AirVPN's own API (`airvpn.org` by default), to fetch your account and server data. If you set a custom domain under Settings > VPN > Custom Domain (to work around network-level blocking of `airvpn.org`), requests go to that domain instead; AirDash doesn't verify who operates it, so only set one you trust
 - Never sent to the app developer or any third party
 
 If you use Face ID / Touch ID to lock the app, biometric data is handled entirely by iOS and never leaves your device or reaches AirDash itself.

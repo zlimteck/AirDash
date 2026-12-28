@@ -115,7 +115,22 @@ final class VPNTunnelManager: ObservableObject {
             sessionStartUnix = nil
         }
         syncLiveActivity()
+        #if VPN_ENABLED
+        refreshQuickAction()
+        #endif
     }
+
+    #if VPN_ENABLED
+    /// Keeps the Home Screen long-press menu's Connect/Disconnect entry in sync with the
+    /// live tunnel status — hidden entirely until a tunnel has been saved at least once.
+    private func refreshQuickAction() {
+        guard manager != nil else {
+            AppDelegate.clearVPNQuickAction()
+            return
+        }
+        AppDelegate.setVPNQuickAction(connected: status == .connected || status == .connecting)
+    }
+    #endif
 
     /// Starts, updates, or ends the Live Activity to mirror `status`. A no-op if the
     /// user disabled Live Activities system-wide (Settings > Face ID & Code) — the

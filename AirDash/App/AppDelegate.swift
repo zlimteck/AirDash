@@ -52,6 +52,15 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         performActionFor shortcutItem: UIApplicationShortcutItem,
         completionHandler: @escaping (Bool) -> Void
     ) {
+        #if VPN_ENABLED
+        if shortcutItem.type == ShortcutType.vpnConnect || shortcutItem.type == ShortcutType.vpnDisconnect {
+            Task { @MainActor in
+                await Self.handleVPNQuickAction(shortcutItem.type)
+            }
+            completionHandler(true)
+            return
+        }
+        #endif
         let tab: Int
         switch shortcutItem.type {
         case ShortcutType.dashboard: tab = 1
@@ -78,9 +87,54 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
             userInfo: nil
         )
     ]
+
+    #if VPN_ENABLED
+    /// Prepends a Connect/Disconnect entry to the Home Screen long-press menu, reflecting
+    /// the tunnel's live status. Called by `VPNTunnelManager` on every status change — never
+    /// shown until a tunnel has been saved at least once (nothing to toggle before that).
+    @MainActor
+    static func setVPNQuickAction(connected: Bool) {
+        let vpnItem = UIApplicationShortcutItem(
+            type: connected ? ShortcutType.vpnDisconnect : ShortcutType.vpnConnect,
+            localizedTitle: NSLocalizedString(connected ? "quickaction.disconnect" : "quickaction.connect", comment: ""),
+            localizedSubtitle: nil,
+            icon: UIApplicationShortcutIcon(systemImageName: connected ? "lock.slash.fill" : "lock.shield.fill"),
+            userInfo: nil
+        )
+        UIApplication.shared.shortcutItems = [vpnItem] + staticShortcuts
+    }
+
+    @MainActor
+    static func clearVPNQuickAction() {
+        UIApplication.shared.shortcutItems = staticShortcuts
+    }
+
+    /// Headless connect/disconnect from the Home Screen menu: resumes or stops the already
+    /// saved tunnel profile, same as the Siri "Disconnect VPN" intent — never regenerates
+    /// WireGuard keys (no UI available here to pick a server anyway).
+    @MainActor
+    static func handleVPNQuickAction(_ type: String) async {
+        let tunnel = VPNTunnelManager.shared
+        await tunnel.loadExistingManager()
+        switch type {
+        case ShortcutType.vpnConnect:
+            guard tunnel.status != .connected, tunnel.status != .connecting else { return }
+            try? await tunnel.connect()
+        case ShortcutType.vpnDisconnect:
+            guard tunnel.status == .connected || tunnel.status == .connecting else { return }
+            await tunnel.disconnect()
+        default:
+            break
+        }
+    }
+    #endif
 }
 
 enum ShortcutType {
     static let dashboard = "com.airdash.ios.dashboard"
     static let network   = "com.airdash.ios.network"
+    #if VPN_ENABLED
+    static let vpnConnect    = "com.airdash.ios.vpnConnect"
+    static let vpnDisconnect = "com.airdash.ios.vpnDisconnect"
+    #endif
 }

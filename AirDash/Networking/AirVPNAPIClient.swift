@@ -4,8 +4,8 @@ actor AirVPNAPIClient {
     static let shared = AirVPNAPIClient()
     private init() {}
 
-    private let baseURL = URL(string: "https://airvpn.org/api")!
-    private let generatorURL = URL(string: "https://airvpn.org/api/generator/")!
+    private var baseURL: URL { APIConfig.baseURL }
+    private var generatorURL: URL { APIConfig.generatorURL }
 
     private let statusCache = TtlCache<AirVPNStatusResponse>(ttl: 60)
     private let userInfoCache = KeyedTtlCache<String, AirVPNUserInfoResponse>(ttl: 20)
